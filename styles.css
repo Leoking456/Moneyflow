@@ -6,58 +6,59 @@
 :root {
   color-scheme: dark;
 
-  /* Brand palette */
-  --bg-primary: #07120D;
-  --bg-secondary: #0D2117;
-  --bg-card: #153B29;
-  --bg-elevated: #1C4933;
+  /* Professional forest-green theme */
+  --bg-primary: #07140E;
+  --bg-secondary: #0B1D14;
+  --bg-card: #10291D;
+  --bg-elevated: #163B29;
 
-  --green-primary: #17613D;
-  --green-secondary: #287A50;
-  --green-light: #66A77B;
-  --green-soft: #A4C5AC;
+  --green-primary: #1F6B45;
+  --green-secondary: #287F52;
+  --green-light: #67B587;
+  --green-soft: #A8CDB4;
 
-  --accent-orange: #D98C42;
+  /* Orange is reserved for secondary emphasis */
+  --accent-orange: #D99A52;
 
-  --text-primary: #EDF3EF;
-  --text-secondary: #A1B2A7;
-  --border: #294638;
+  --text-primary: #EFF5F0;
+  --text-secondary: #A6B8AA;
+  --border: #254735;
 
-  /* Semantic aliases keep component styles consistent */
+  /* Semantic aliases */
   --color-page: var(--bg-primary);
   --color-surface: var(--bg-card);
   --color-surface-deep: var(--bg-secondary);
   --color-surface-hover: var(--bg-elevated);
-  --color-input: var(--bg-secondary);
+  --color-input: #0A1A12;
   --color-icon-surface: var(--bg-elevated);
-  --color-accent-surface: var(--bg-secondary);
+  --color-accent-surface: rgba(31, 107, 69, 0.18);
   --color-text: var(--text-primary);
   --color-text-soft: var(--green-soft);
   --color-text-secondary: var(--text-secondary);
   --color-muted: var(--text-secondary);
-  --color-subtle: var(--green-light);
+  --color-subtle: #789985;
   --color-border: var(--border);
-  --color-border-strong: var(--border);
+  --color-border-strong: #345743;
   --color-border-hover: var(--green-secondary);
-  --color-divider: var(--border);
+  --color-divider: rgba(91, 128, 103, 0.24);
   --color-accent: var(--green-light);
   --color-accent-hover: var(--green-secondary);
-  --color-accent-ink: var(--text-primary);
-  --color-danger: var(--accent-orange);
-  --color-danger-soft: var(--accent-orange);
+  --color-accent-ink: #F5FBF6;
+  --color-danger: #E07878;
+  --color-danger-soft: #F09A91;
   --color-warning: var(--accent-orange);
-  --color-focus: var(--green-light);
+  --color-focus: #83C99B;
 
   /* Shared dimensions and motion */
-  --radius-sm: 9px;
-  --radius-md: 10px;
-  --radius-lg: 15px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --transition-fast: 150ms ease;
+  --transition-fast: 160ms ease;
 }
 * {
   box-sizing: border-box;
@@ -66,7 +67,9 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--color-page);
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(31, 107, 69, 0.13), transparent 58%),
+    var(--color-page);
   color: var(--color-text);
   font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -301,10 +304,12 @@ body {
 }
 
 .card {
-  background: var(--color-surface);
+  background: linear-gradient(145deg, rgba(22, 59, 41, 0.42), transparent 58%), var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .cards {
@@ -377,7 +382,7 @@ h2 {
 
 .types button,
 button {
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--green-primary);
   background: var(--green-primary);
   color: var(--text-primary);
   padding: 11px;
@@ -389,6 +394,7 @@ button {
 
 button:not(.types button):not(.google-btn):not(.history-btn):not(.io-btn):not(.tab-close):not(.modal-close):not(.reset):not(.del):hover {
   background: var(--green-secondary);
+  border-color: var(--green-secondary);
 }
 
 .types .active.add {
@@ -432,8 +438,9 @@ input {
 }
 
 .submit.spend {
-  background: var(--color-danger);
-  color: white;
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #1A211B;
 }
 
 .submit:disabled {
@@ -445,8 +452,8 @@ input {
   margin-top: 10px;
   padding: 10px 11px;
   border-radius: 9px;
-  background: rgba(217, 140, 66, 0.12);
-  border: 1px solid rgba(217, 140, 66, 0.42);
+  background: rgba(224, 120, 120, 0.10);
+  border: 1px solid rgba(224, 120, 120, 0.32);
   color: var(--color-danger-soft);
   font-size: 12.5px;
   display: none;
@@ -483,9 +490,10 @@ input {
 
 .modal {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 15px;
-  padding: 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
   width: 100%;
   max-width: 480px;
   position: relative;
@@ -775,4 +783,56 @@ input {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Additional polish */
+.card:hover {
+  border-color: rgba(103, 181, 135, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+input {
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+input:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(103, 181, 135, 0.13);
+  background: #0D2117;
+}
+
+button,
+.tab,
+.user-chip,
+.io-btn {
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tab.active {
+  box-shadow: inset 0 0 0 1px rgba(103, 181, 135, 0.10);
+}
+
+.io-btn {
+  background: var(--color-surface-deep);
+  border-color: var(--color-border);
+}
+
+.io-btn:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--green-light);
+}
+
+::selection {
+  color: var(--text-primary);
+  background: rgba(40, 127, 82, 0.55);
 }
